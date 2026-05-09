@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #89cff4;
+  --color-primary-dim: #004d67;
+  --color-on-primary: #003548;
+  --color-surface: #101416;
+  --color-surface-low: #191c1e;
+  --color-surface-mid: #1d2022;
+  --font-display: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #08121C;
+  color: #e0e3e5;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root { width: 100%; min-height: 100vh; }
+
+/* ── Glass ─────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* ── Gradient text ─────────────────────── */
+.text-gradient {
+  background: linear-gradient(120deg, #89cff4 0%, #c1e8ff 50%, #80d1f5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Grid texture ──────────────────────── */
+.grid-texture {
+  background-image:
+    linear-gradient(rgba(137, 207, 244, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(137, 207, 244, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ── Ghost step numbers ────────────────── */
+.step-ghost {
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-weight: 800;
+  -webkit-text-stroke: 1px rgba(137, 207, 244, 0.15);
+  color: transparent;
+  user-select: none;
+  line-height: 1;
+}
+
+/* ── Keyframes ─────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.08); }
+}
+
+@keyframes scan-line {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  10%  { opacity: 0.4; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(400%); opacity: 0; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes dot-breathe {
+  0%, 100% { transform: scale(1);    opacity: 0.4; }
+  50%       { transform: scale(1.5); opacity: 1;   }
+}
+
+/* ── Utility animations ────────────────── */
+.animate-float    { animation: float      3.5s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 2.5s ease-in-out infinite; }
+.animate-scan     { animation: scan-line  4s linear infinite; }
+
+/* ── Selection + scrollbar ─────────────── */
+::selection { background: rgba(137, 207, 244, 0.22); }
+
+::-webkit-scrollbar              { width: 5px; }
+::-webkit-scrollbar-track        { background: #08121C; }
+::-webkit-scrollbar-thumb        { background: #1d2022; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover  { background: #89cff4; }
+
+/* ── Divider line ──────────────────────── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(137,207,244,0.18), transparent);
+}
